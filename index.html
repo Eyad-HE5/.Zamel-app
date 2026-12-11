@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>زمل | منصة التشارك الذكي في السكن والرياضة والمشاريع</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff; padding: 15px 5%; position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+    .nav { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .logo { font-size: 1.65rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .logo span { background: var(--accent); color: #0f172a; padding: 2px 10px; border-radius: 8px; font-size: 0.85rem; }
+    .nav-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 700; font-size: 0.92rem; padding: 6px 10px; }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      padding: 10px 16px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer;
+      font-size: 0.9rem; transition: 0.2s; text-decoration: none; display: inline-flex;
+      align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-accent { background: var(--accent); color: #0f172a; }
+    .btn-accent:hover { background: #d97706; color: #fff; }
+    .btn-light { background: rgba(255,255,255,0.16); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-call { background: #16a34a; color: #fff; }
+    .btn-chat { background: #0284c7; color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .hero { background: linear-gradient(135deg, var(--primary-dark), #0d9488); color: #fff; padding: 60px 5%; text-align: center; }
+    .hero h1 { font-size: 2.3rem; font-weight: 800; margin-bottom: 14px; line-height: 1.3; }
+    .hero p { max-width: 760px; margin: 0 auto 24px; color: #f1f5f9; font-size: 1.05rem; }
+    .container { max-width: 1200px; margin: 28px auto; padding: 0 5%; }
+    .status-strip {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 20px; margin-bottom: 20px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .notice { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 10px; padding: 10px 14px; font-size: 0.85rem; margin-bottom: 14px; }
+    .admin-panel { display: none; background: #fffbeb; border: 2px solid var(--accent); border-radius: var(--radius); padding: 20px; margin-bottom: 24px; }
+    .admin-panel.active { display: block; }
+    .admin-panel h3 { color: #92400e; margin-bottom: 12px; font-size: 1.2rem; }
+    .users-table-wrap { overflow-x: auto; background: #fff; border-radius: 10px; border: 1px solid #fde68a; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: right; }
+    th { background: #fef3c7; color: #78350f; font-weight: 800; }
+    .filters { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .filter-btn { background: var(--surface); border: 1px solid var(--border); padding: 8px 16px; border-radius: 20px; font-weight: 700; cursor: pointer; }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+    .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; }
+    .listing-card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.04); display: flex; flex-direction: column; }
+    .listing-img { width: 100%; height: 190px; object-fit: cover; background: #cbd5e1; }
+    .listing-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+    .badges { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .badge-cat { background: #ccfbf1; color: var(--primary-dark); padding: 3px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; }
+    .badge-slot { background: #fef3c7; color: #b45309; padding: 3px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; }
+    .listing-title { font-size: 1.12rem; font-weight: 800; margin-bottom: 6px; }
+    .listing-desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; flex: 1; }
+    .listing-meta { font-size: 0.83rem; color: var(--muted); margin-bottom: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .about-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; margin-top: 40px; }
+    .about-section h2 { color: var(--primary-dark); margin-bottom: 14px; font-size: 1.5rem; }
+    .about-section p { color: #334155; margin-bottom: 12px; text-align: justify; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.68); display: none; align-items: center; justify-content: center; z-index: 300; padding: 15px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--surface); border-radius: 18px; width: 100%; max-width: 530px; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: 0 20px 45px rgba(0,0,0,0.25); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .close-btn { background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; font-weight: 800; }
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 5px; font-size: 0.9rem; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.93rem; }
+    .pay-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 14px; }
+    .pay-option { border: 2px solid var(--border); border-radius: 10px; padding: 10px 6px; text-align: center; cursor: pointer; font-weight: 800; font-size: 0.88rem; }
+    .pay-option.selected { border-color: var(--primary); background: #ccfbf1; color: var(--primary-dark); }
+    .chat-messages { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; height: 230px; overflow-y: auto; padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .msg { padding: 8px 12px; border-radius: 12px; max-width: 80%; font-size: 0.9rem; }
+    .msg-them { background: #e2e8f0; align-self: flex-start; }
+    .msg-me { background: var(--primary); color: #fff; align-self: flex-end; }
+    .chat-input-row { display: flex; gap: 8px; }
+    .chat-input-row input { flex: 1; padding: 10px; border: 1px solid var(--border); border-radius: 10px; }
+    footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 25px 5%; margin-top: 40px; }
+  </style>
+</head>
+<body>
+
+  <div class="modal-backdrop" id="locationModal">
+    <div class="modal" style="max-width:440px; text-align:center;">
+      <div style="font-size:2.4rem; margin-bottom:10px;">📍</div>
+      <h3 style="margin-bottom:8px;">السماح بإظهار موقعك الجغرافي</h3>
+      <p style="color:var(--muted); font-size:0.95rem; margin-bottom:20px;">
+        يستخدم <strong>زمل</strong> موقعك لترتيب العروض من الأقرب إليك. لا يُحفظ إلا في متصفحك.
+      </p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button class="btn btn-primary" onclick="respondLocation(true)">قبول</button>
+        <button class="btn" style="background:#e2e8f0; color:#0f172a;" onclick="respondLocation(false)">رفض</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav">
+      <div class="logo">زمل <span>Zamel</span></div>
+      <div class="nav-links">
+        <a href="#platform">العروض</a>
+        <a href="#about-zamel">عن زمل</a>
+        <button class="btn btn-light" id="authBtn">تسجيل الدخول</button>
+        <button class="btn btn-accent" onclick="openOfferModal()">+ نشر عرض (5.30 ر.س)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>منصة "زمل" للتشارك في السكن والرياضة والمشاريع</h1>
+    <p>انشر عرضك وحدد عدد الشركاء المطلوبين أو اتركه مفتوحاً، وتواصل مباشرة بالاتصال أو الشات.</p>
+    <button class="btn btn-accent" onclick="openOfferModal()">ابدأ بنشر عرضك الآن</button>
+  </div>
+
+  <div class="container" id="platform">
+    <div class="notice">
+      ⚠️ نسخة تجريبية: البيانات محفوظة في متصفحك فقط، والدفع والشات والمشرف غير مفعّلة فعلياً حتى يُربط الموقع بسيرفر.
+    </div>
+
+    <div class="status-strip">
+      <div id="userInfoBar"></div>
+      <div id="locationStatusBadge" style="font-size:0.88rem; color:var(--muted);"></div>
+    </div>
+
+    <div class="admin-panel" id="adminPanel">
+      <h3>🛡️ لوحة المشرف (تجريبية)</h3>
+      <p style="font-size:0.9rem; color:#78350f; margin-bottom:14px;">
+        هذه اللوحة غير آمنة بدون سيرفر، ولا تعتمد عليها في بيئة حقيقية.
+      </p>
+      <div class="users-table-wrap">
+        <table>
+          <thead><tr><th>الاسم</th><th>رقم الجوال</th><th>حالة الموقع</th></tr></thead>
+          <tbody id="adminUsersBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-cat="الكل">الكل</button>
+      <button class="filter-btn" data-cat="تشارك سكن">🏠 تشارك سكن</button>
+      <button class="filter-btn" data-cat="رياضة وتحديات">⚽ رياضة وتحديات</button>
+      <button class="filter-btn" data-cat="شراكة مشروع">🚀 شراكة مشروع</button>
+    </div>
+
+    <div class="listings-grid" id="listingsGrid"></div>
+
+    <section class="about-section" id="about-zamel">
+      <h2>كيف يعمل تطبيق "زمل"؟</h2>
+      <p>
+        يجمع "زمل" الباحثين عن شريك سكن، أو لاعبين وفرق رياضية، أو شركاء مشاريع. عند إنشاء العرض تحدد عدد الأشخاص المطلوبين أو تختار عدداً غير محدد.
+      </p>
+      <p>
+        رسوم النشر <strong>5.30 ريال سعودي للعرض الواحد</strong> ولمدة 30 يوماً، ثم يختفي العرض تلقائياً. التواصل عبر الاتصال المباشر أو المحادثة داخل التطبيق.
+      </p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>تسجيل الدخول / إنشاء حساب</h3>
+        <button class="close-btn" data-close="authModal">×</button>
+      </div>
+      <form id="authForm">
+        <div class="form-group">
+          <label>الاسم الكامل *</label>
+          <input type="text" id="authName" maxlength="50" required />
+        </div>
+        <div class="form-group">
+          <label>رقم الجوال *</label>
+          <input type="tel" id="authPhone" placeholder="05XXXXXXXX" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="offerModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>نشر عرض جديد (5.30 ر.س / 30 يوماً)</h3>
+        <button class="close-btn" data-close="offerModal">×</button>
+      </div>
+      <form id="offerForm">
+        <div class="form-group">
+          <label>القسم *</label>
+          <select id="offerCat" required>
+            <option value="تشارك سكن">تشارك سكن</option>
+            <option value="رياضة وتحديات">رياضة وتحديات</option>
+            <option value="شراكة مشروع">شراكة مشروع</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>عنوان العرض *</label>
+          <input type="text" id="offerTitle" maxlength="100" required />
+        </div>
+        <div class="form-group">
+          <label>صورة المكان أو النشاط *</label>
+          <input type="file" id="offerImgFile" accept="image/jpeg,image/png,image/webp" required />
+        </div>
+        <div class="form-group">
+          <label>نص العرض والتفاصيل *</label>
+          <textarea id="offerDesc" rows="3" maxlength="600" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>عدد الأشخاص المطلوبين *</label>
+          <input type="number" id="offerSlots" min="1" max="50" value="1" required />
+          <label style="font-weight:600; margin-top:6px; display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" id="offerUnlimited" style="width:auto;" />
+            عدد غير محدد (مفتوح للجميع)
+          </label>
+        </div>
+        <div class="form-group">
+          <label>رقم الجوال للتواصل *</label>
+          <input type="tel" id="offerPhone" placeholder="05XXXXXXXX" required />
+        </div>
+
+        <hr style="margin:14px 0; border:0; border-top:1px solid var(--border);" />
+        <label style="font-weight:800; color:var(--primary-dark);">طريقة الدفع:</label>
+        <div class="pay-methods">
+          <div class="pay-option selected" data-pay="مدى">مدى</div>
+          <div class="pay-option" data-pay="فيزا">فيزا</div>
+          <div class="pay-option" data-pay="Apple Pay">Apple Pay</div>
+        </div>
+        <div class="notice">
+          لا يُطلب رقم بطاقة هنا. عند ربط بوابة دفع (Moyasar / HyperPay / Tap) سيتم تحويلك لصفحتها الآمنة. حالياً النشر تجريبي ولا يُخصم أي مبلغ.
+        </div>
+
+        <button type="submit" class="btn btn-accent" style="width:100%;">نشر العرض (تجريبي)</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="chatModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="chatHeaderTitle">محادثة</h3>
+        <button class="close-btn" data-close="chatModal">×</button>
+      </div>
+      <div class="notice">محادثة تجريبية: الرسائل تبقى في متصفحك ولا تصل للمعلن.</div>
+      <div class="chat-messages" id="chatMessagesBox"></div>
+      <div class="chat-input-row">
+        <input type="text" id="chatTextInput" placeholder="اكتب رسالتك..." maxlength="300" />
+        <button class="btn btn-primary" id="chatSendBtn">إرسال</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>منصة زمل (Zamel) — جميع الحقوق محفوظة &copy; 2026</p>
+  </footer>
+
+  <script>
+    const ADMIN_PHONE = "05342020";           // تجريبي فقط: التحقق الحقيقي لازم يكون من السيرفر
+    const OFFER_DURATION_MS = 30 * 24 * 60 * 60 * 1000;
+    const STORE = "zamel_v3";
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function safeImg(src) {
+      return /^data:image\/(jpeg|png|webp);base64,/.test(src) || /^https:\/\//.test(src) ? src : "";
+    }
+    function safePhone(p) {
+      return String(p).replace(/[^\d+]/g, "");
+    }
+    function load(key, fallback) {
+      try { const v = JSON.parse(localStorage.getItem(`${STORE}_${key}`)); return v ?? fallback; }
+      catch { return fallback; }
+    }
+    function save(key, val) {
+      try { localStorage.setItem(`${STORE}_${key}`, JSON.stringify(val)); }
+      catch { alert("تعذر الحفظ (قد تكون مساحة المتصفح ممتلئة، جرّب صورة أصغر)."); }
+    }
+
+    const now = Date.now();
+    let currentUser = load("user", null);
+    let registeredUsers = load("users", [
+      { name: "عبدالله السبيعي", phone: "0501112233", locationStatus: "مقبول" },
+      { name: "سعد القحطاني", phone: "0554443322", locationStatus: "مرفوض" }
+    ]);
+    let locationPref = load("locpref", "pending");   // pending | accepted | denied
+    let userCoords = null;                           // لا يُحفظ، يُطلب كل زيارة
+    let selectedPayMethod = "مدى";
+    let activeFilter = "الكل";
+    let activeChatId = null;
+
+    let offers = load("offers", [
+      {
+        id: 1, cat: "تشارك سكن",
+        title: "غرفة خاصة مع حمام في شقة مشاركة - حي الياسمين",
+        desc: "مطلوب شريك سكن ملتزم ومرتب، الإيجار الشهري مقسوم بالتساوي شامل الخدمات.",
+        slots: 1, unlimited: false, phone: "0501112233", author: "عبدالله السبيعي",
+        payMethod: "مدى", lat: 24.82, lng: 46.64,
+        img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80",
+        createdAt: now, expiresAt: now + OFFER_DURATION_MS,
+        chats: [{ from: "them", text: "حياك الله، تواصل معي على الجوال أو هنا لأي استفسار." }]
+      },
+      {
+        id: 2, cat: "رياضة وتحديات",
+        title: "مطلوب لاعب وسط إضافي لمباراة كرة قدم اليوم",
+        desc: "التمرين الساعة 8:30 مساءً في ملعب الحي، العدد المتبقي لاعب واحد فقط.",
+        slots: 1, unlimited: false, phone: "0554443322", author: "سعد القحطاني",
+        payMethod: "Apple Pay", lat: 24.70, lng: 46.72,
+        img: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=80",
+        createdAt: now, expiresAt: now + OFFER_DURATION_MS,
+        chats: [{ from: "them", text: "أهلاً بك، حياك إذا جاهز اليوم." }]
+      }
+    ]);
+
+    function persist() {
+      save("user", currentUser);
+      save("users", registeredUsers);
+      save("offers", offers);
+      save("locpref", locationPref);
+    }
+
+    const $ = id => document.getElementById(id);
+    function openModal(id) { $(id).classList.add("open"); }
+    function closeModal(id) { $(id).classList.remove("open"); }
+
+    /* ---------- الموقع ---------- */
+    function statusLabel() {
+      return locationPref === "accepted" ? "مقبول" : locationPref === "denied" ? "مرفوض" : "غير محدد";
+    }
+    function requestCoords() {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          updateLocationBadge();
+          renderOffers();
+        },
+        () => { updateLocationBadge(); }
+      );
+    }
+    function respondLocation(accepted) {
+      locationPref = accepted ? "accepted" : "denied";
+      if (accepted) requestCoords();
+      if (currentUser) syncUserLocation();
+      persist();
+      updateLocationBadge();
+      closeModal("locationModal");
+    }
+    function syncUserLocation() {
+      currentUser.locationStatus = statusLabel();
+      const i = registeredUsers.findIndex(u => u.phone === currentUser.phone);
+      if (i >= 0) registeredUsers[i].locationStatus = currentUser.locationStatus;
+    }
+    function updateLocationBadge() {
+      const el = $("locationStatusBadge");
+      if (locationPref === "pending") {
+        el.innerHTML = 'الموقع: غير محدد <button class="btn" style="padding:3px 10px; font-size:0.8rem; background:#e2e8f0;" id="setLocBtn">تحديد</button>';
+        $("setLocBtn").onclick = () => openModal("locationModal");
+      } else if (locationPref === "accepted") {
+        el.textContent = userCoords ? "الموقع: مفعّل — العروض مرتبة من الأقرب" : "الموقع: مقبول (جارٍ التحديد...)";
+      } else {
+        el.textContent = "الموقع: مرفوض";
+      }
+    }
+    function distanceKm(a, b) {
+      const R = 6371, rad = x => x * Math.PI / 180;
+      const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(h));
+    }
+
+    /* ---------- الحساب ---------- */
+    function isAdmin() { return currentUser && currentUser.phone === ADMIN_PHONE; }
+
+    $("authForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = $("authName").value.trim();
+      const phone = safePhone($("authPhone").value.trim());
+      if (!name || phone.length < 8) { alert("تأكد من الاسم ورقم الجوال."); return; }
+      currentUser = { name, phone, locationStatus: statusLabel() };
+      const i = registeredUsers.findIndex(u => u.phone === phone);
+      if (i >= 0) registeredUsers[i] = currentUser; else registeredUsers.push(currentUser);
+      persist();
+      renderAuthAndAdmin();
+      renderOffers();
+      closeModal("authModal");
+    });
+
+    function handleLogout() {
+      currentUser = null;
+      persist();
+      renderAuthAndAdmin();
+      renderOffers();
+    }
+
+    function renderAuthAndAdmin() {
+      const bar = $("userInfoBar"), btn = $("authBtn"), panel = $("adminPanel");
+      if (currentUser) {
+        bar.innerHTML = `المستخدم: <strong>${esc(currentUser.name)}</strong> (${esc(currentUser.phone)})${isAdmin() ? ' — <strong style="color:#b45309;">مشرف</strong>' : ""}`;
+        btn.textContent = "خروج";
+        btn.onclick = handleLogout;
+        panel.classList.toggle("active", isAdmin());
+        if (isAdmin()) renderAdminUsersTable();
+      } else {
+        bar.innerHTML = "أهلاً بك في <strong>زمل</strong> — سجّل دخولك لنشر عروضك.";
+        btn.textContent = "تسجيل الدخول";
+        btn.onclick = () => openModal("authModal");
+        panel.classList.remove("active");
+      }
+    }
+
+    function renderAdminUsersTable() {
+      const tbody = $("adminUsersBody");
+      tbody.innerHTML = "";
+      registeredUsers.forEach(u => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${esc(u.name)}</td><td dir="ltr" style="text-align:right;">${esc(u.phone)}</td><td>${esc(u.locationStatus || "غير محدد")}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    /* ---------- نشر عرض ---------- */
+    function openOfferModal() {
+      if (!currentUser) {
+        alert("يرجى تسجيل الدخول أولاً قبل نشر عرض.");
+        openModal("authModal");
+        return;
+      }
+      $("offerPhone").value = currentUser.phone;
+      openModal("offerModal");
+    }
+
+    $("offerUnlimited").addEventListener("change", e => {
+      $("offerSlots").disabled = e.target.checked;
+      $("offerSlots").required = !e.target.checked;
+    });
+
+    document.querySelectorAll(".pay-option").forEach(el => {
+      el.addEventListener("click", () => {
+        selectedPayMethod = el.dataset.pay;
+        document.querySelectorAll(".pay-option").forEach(i => i.classList.remove("selected"));
+        el.classList.add("selected");
+      });
+    });
+
+    // عند ربط بوابة دفع: أنشئ جلسة دفع من السيرفر وحوّل المستخدم لصفحة البوابة،
+    // ولا تنشر العرض إلا بعد تأكيد السيرفر (webhook) أن الدفع تم.
+    async function processPayment(/* offer */) {
+      return { ok: true, status: "demo" };
+    }
+
+    $("offerForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const file = $("offerImgFile").files[0];
+      if (!file) { alert("اختر صورة."); return; }
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { alert("نوع الصورة غير مدعوم."); return; }
+      if (file.size > 1.5 * 1024 * 1024) { alert("حجم الصورة كبير، الحد الأقصى 1.5 ميجا."); return; }
+
+      const phone = safePhone($("offerPhone").value.trim());
+      if (phone.length < 8) { alert("رقم الجوال غير صحيح."); return; }
+
+      const reader = new FileReader();
+      reader.onload = async evt => {
+        const unlimited = $("offerUnlimited").checked;
+        const created = Date.now();
+        const offer = {
+          id: created,
+          cat: $("offerCat").value,
+          title: $("offerTitle").value.trim(),
+          desc: $("offerDesc").value.trim(),
+          slots: unlimited ? 0 : Math.min(50, Math.max(1, parseInt($("offerSlots").value, 10) || 1)),
+          unlimited, phone,
+          author: currentUser.name,
+          payMethod: selectedPayMethod,
+          img: evt.target.result,
+          lat: userCoords ? +userCoords.lat.toFixed(2) : null,   // تقريب ~1 كم للخصوصية
+          lng: userCoords ? +userCoords.lng.toFixed(2) : null,
+          createdAt: created,
+          expiresAt: created + OFFER_DURATION_MS,
+          chats: [{ from: "them", text: "مرحباً بك، تفضل بالتواصل بخصوص هذا العرض." }]
+        };
+        const pay = await processPayment(offer);
+        if (!pay.ok) { alert("لم تتم عملية الدفع."); return; }
+        offer.paymentStatus = pay.status;
+
+        offers.unshift(offer);
+        persist();
+        renderOffers();
+        e.target.reset();
+        $("offerSlots").disabled = false;
+        closeModal("offerModal");
+        alert("تم نشر العرض (تجريبي، لم يُخصم أي مبلغ). سيظهر لمدة 30 يوماً.");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    /* ---------- العروض ---------- */
+    function deleteOfferByAdmin(id) {
+      if (!isAdmin()) return;
+      if (confirm("حذف هذا العرض نهائياً؟")) {
+        offers = offers.filter(o => o.id !== id);
+        persist();
+        renderOffers();
+      }
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.cat;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderOffers();
+      });
+    });
+
+    function renderOffers() {
+      const grid = $("listingsGrid");
+      grid.innerHTML = "";
+      const t = Date.now();
+
+      // حذف العروض المنتهية (بعد 30 يوماً)
+      const before = offers.length;
+      offers = offers.filter(o => !o.expiresAt || o.expiresAt > t);
+      if (offers.length !== before) persist();
+
+      let list = activeFilter === "الكل" ? offers.slice() : offers.filter(o => o.cat === activeFilter);
+
+      const withDist = list.map(o => ({
+        o,
+        km: userCoords && o.lat != null ? distanceKm(userCoords, { lat: o.lat, lng: o.lng }) : null
+      }));
+      if (userCoords) {
+        withDist.sort((a, b) => (a.km ?? Infinity) - (b.km ?? Infinity));
+      }
+
+      if (!withDist.length) {
+        grid.innerHTML = '<div class="empty">لا توجد عروض في هذا القسم حالياً.</div>';
+        return;
+      }
+
+      withDist.forEach(({ o, km }) => {
+        const slotText = o.unlimited ? "عدد غير محدد" : `المطلوب: ${esc(o.slots)}`;
+        const daysLeft = o.expiresAt ? Math.max(1, Math.ceil((o.expiresAt - t) / 86400000)) : null;
+        const distText = km != null ? ` • يبعد ${km < 1 ? "أقل من 1" : Math.round(km)} كم` : "";
+        const card = document.createElement("div");
+        card.className = "listing-card";
+        card.innerHTML = `
+          <img class="listing-img" src="${esc(safeImg(o.img))}" alt="${esc(o.title)}" />
+          <div class="listing-body">
+            <div class="badges">
+              <span class="badge-cat">${esc(o.cat)}</span>
+              <span class="badge-slot">${slotText}</span>
+            </div>
+            <div class="listing-title">${esc(o.title)}</div>
+            <div class="listing-desc">${esc(o.desc)}</div>
+            <div class="listing-meta">
+              المعلن: <strong>${esc(o.author)}</strong>${daysLeft ? ` • متبقي ${daysLeft} يوم` : ""}${distText}
+            </div>
+            <div class="card-actions">
+              <a href="tel:${esc(safePhone(o.phone))}" class="btn btn-call">📞 اتصال</a>
+              <button class="btn btn-chat" data-chat="${esc(o.id)}">💬 شات</button>
+            </div>
+            ${isAdmin() ? `<button class="btn btn-danger" style="width:100%; margin-top:8px;" data-del="${esc(o.id)}">🗑️ حذف العرض</button>` : ""}
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    $("listingsGrid").addEventListener("click", e => {
+      const chatBtn = e.target.closest("[data-chat]");
+      if (chatBtn) openChat(Number(chatBtn.dataset.chat));
+      const delBtn = e.target.closest("[data-del]");
+      if (delBtn) deleteOfferByAdmin(Number(delBtn.dataset.del));
+    });
+
+    /* ---------- الشات ---------- */
+    function openChat(offerId) {
+      const offer = offers.find(o => o.id === offerId);
+      if (!offer) return;
+      activeChatId = offerId;
+      $("chatHeaderTitle").textContent = `محادثة: ${offer.author}`;
+      renderChatBox(offer);
+      openModal("chatModal");
+    }
+    function renderChatBox(offer) {
+      const box = $("chatMessagesBox");
+      box.innerHTML = "";
+      (offer.chats || []).forEach(c => {
+        const div = document.createElement("div");
+        div.className = `msg ${c.from === "me" ? "msg-me" : "msg-them"}`;
+        div.textContent = c.text;
+        box.appendChild(div);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+    function sendChatMessage() {
+      const input = $("chatTextInput");
+      const text = input.value.trim();
+      if (!text || !activeChatId) return;
+      const offer = offers.find(o => o.id === activeChatId);
+      if (!offer) return;
+      offer.chats.push({ from: "me", text });
+      persist();
+      input.value = "";
+      renderChatBox(offer);
+    }
+    $("chatSendBtn").addEventListener("click", sendChatMessage);
+    $("chatTextInput").addEventListener("keydown", e => { if (e.key === "Enter") sendChatMessage(); });
+
+    document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
+
+    /* ---------- تشغيل ---------- */
+    if (locationPref === "pending") openModal("locationModal");
+    if (locationPref === "accepted") requestCoords();
+    updateLocationBadge();
+    renderAuthAndAdmin();
+    renderOffers();
+  </script>
+</body>
+</html>
