@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>زمل | منصة التشارك الذكي في السكن والرياضة والمشاريع</title>
+  <meta name="description" content="زمل: انشر عرضك للتشارك في السكن أو الرياضة أو المشاريع في الخليج والأردن والعراق، وتواصل مباشرة بالاتصال أو الواتساب أو الدردشة." />
+  <meta name="theme-color" content="#0f766e" />
+  <script src="/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --primary: #0f766e; --primary-dark: #115e59; --primary-soft: #ccfbf1; --btn: #0f766e;
+  --accent: #f59e0b; --bg: #f1f5f9; --surface: #ffffff; --surface2: #f8fafc;
+  --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --danger: #dc2626; --ok: #16a34a;
+  --info-bg: #eff6ff; --info-border: #bfdbfe; --info-text: #1e3a8a;
+  --warn-bg: #fffbeb; --warn-border: #fde68a; --warn-text: #92400e;
+  --err-bg: #fef2f2; --err-border: #fecaca; --err-text: #991b1b;
+  --radius: 14px; --shadow: 0 4px 14px rgba(15,23,42,.06);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --primary: #2dd4bf; --primary-dark: #0f766e; --primary-soft: #123f3b; --btn: #0f766e;
+  --accent: #fbbf24; --bg: #0b1220; --surface: #111a2e; --surface2: #16213a;
+  --text: #e5edf7; --muted: #94a3b8; --border: #233152; --danger: #f87171; --ok: #4ade80;
+  --info-bg: #10243f; --info-border: #1e3a64; --info-text: #bfdbfe;
+  --warn-bg: #2b2210; --warn-border: #5a4616; --warn-text: #fde68a;
+  --err-bg: #3a1618; --err-border: #6b2327; --err-text: #fecaca;
+  --shadow: 0 4px 14px rgba(0,0,0,.35); color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: #2dd4bf; --primary-dark: #0f766e; --primary-soft: #123f3b; --btn: #0f766e;
+    --accent: #fbbf24; --bg: #0b1220; --surface: #111a2e; --surface2: #16213a;
+    --text: #e5edf7; --muted: #94a3b8; --border: #233152; --danger: #f87171; --ok: #4ade80;
+    --info-bg: #10243f; --info-border: #1e3a64; --info-text: #bfdbfe;
+    --warn-bg: #2b2210; --warn-border: #5a4616; --warn-text: #fde68a;
+    --err-bg: #3a1618; --err-border: #6b2327; --err-text: #fecaca;
+    --shadow: 0 4px 14px rgba(0,0,0,.35); color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', Tahoma, sans-serif; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--primary); }
+.muted { color: var(--muted); font-size: .9rem; }
+.skip { position: absolute; top: -50px; right: 8px; background: var(--btn); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 999; }
+.skip:focus { top: 8px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+header { background: linear-gradient(135deg, #115e59, #0f766e); color: #fff; padding: 12px 5%; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+.nav { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.logo { font-size: 1.55rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.logo span { background: var(--accent); color: #0f172a; padding: 1px 10px; border-radius: 8px; font-size: .8rem; }
+.nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nav-links a.navlink { color: #e2e8f0; text-decoration: none; font-weight: 700; font-size: .9rem; padding: 6px 8px; }
+.badge-dot { background: var(--danger); color: #fff; border-radius: 20px; min-width: 20px; height: 20px; padding: 0 6px; font-size: .75rem; line-height: 20px; text-align: center; font-weight: 800; }
+
+.btn { padding: 10px 16px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; font-size: .9rem; transition: .2s; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--text); background: var(--surface2); border: 1px solid var(--border); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn.full { width: 100%; }
+.btn.sm { padding: 6px 12px; font-size: .82rem; }
+.btn-primary { background: var(--btn); color: #fff; border-color: var(--btn); }
+.btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+.btn-accent { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+.btn-accent:hover:not(:disabled) { filter: brightness(.93); }
+.btn-light { background: rgba(255,255,255,.16); color: #fff; border-color: rgba(255,255,255,.25); }
+.btn-call { background: #16a34a; color: #fff; border-color: #16a34a; }
+.btn-wa { background: #25d366; color: #0b3d1f; border-color: #25d366; }
+.btn-chat { background: #0284c7; color: #fff; border-color: #0284c7; }
+.btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+.link-btn { background: none; border: none; color: var(--primary); font-weight: 700; cursor: pointer; text-decoration: underline; font-size: .9rem; }
+.link-btn:disabled { color: var(--muted); text-decoration: none; cursor: not-allowed; }
+
+.hero { background: linear-gradient(135deg, #115e59, #0d9488); color: #fff; padding: 52px 5%; text-align: center; }
+.hero h1 { font-size: 2.1rem; font-weight: 800; margin-bottom: 12px; line-height: 1.35; }
+.hero p { max-width: 760px; margin: 0 auto 22px; color: #f1f5f9; font-size: 1.02rem; }
+
+.container { max-width: 1200px; margin: 24px auto; padding: 0 5%; }
+.status-strip { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 18px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: var(--shadow); }
+.notice { background: var(--info-bg); border: 1px solid var(--info-border); color: var(--info-text); border-radius: 10px; padding: 10px 14px; font-size: .85rem; margin-bottom: 12px; }
+.notice.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+.error { background: var(--err-bg); border: 1px solid var(--err-border); color: var(--err-text); border-radius: 10px; padding: 10px 14px; font-size: .88rem; margin-bottom: 12px; }
+
+.admin-panel { background: var(--warn-bg); border: 2px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 18px; }
+.admin-panel summary { cursor: pointer; font-weight: 800; color: var(--warn-text); font-size: 1.05rem; }
+.admin-panel h4 { margin: 14px 0 8px; color: var(--warn-text); }
+.table-wrap { overflow-x: auto; background: var(--surface); border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
+th { background: var(--surface2); font-weight: 800; }
+
+.filters { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; align-items: center; }
+.chip { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 7px 14px; border-radius: 20px; font-weight: 700; cursor: pointer; font-size: .88rem; }
+.chip.active { background: var(--btn); color: #fff; border-color: var(--btn); }
+.filters2 { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.filters2 input, .filters2 select { padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font-size: .9rem; min-width: 0; }
+.filters2 input { flex: 1 1 200px; }
+.filters2 select { flex: 0 1 190px; }
+.result-count { color: var(--muted); font-size: .85rem; margin-bottom: 10px; }
+
+.listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+.empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; }
+.card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.gallery-wrap { position: relative; }
+.gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; background: var(--border); }
+.gallery img { flex: 0 0 100%; width: 100%; height: 200px; object-fit: cover; scroll-snap-align: start; }
+.img-count { position: absolute; bottom: 8px; left: 8px; background: rgba(15,23,42,.75); color: #fff; font-size: .78rem; font-weight: 700; padding: 2px 10px; border-radius: 20px; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+.badges { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+.badge { padding: 2px 10px; border-radius: 20px; font-size: .78rem; font-weight: 700; background: var(--primary-soft); color: var(--primary); }
+.badge.slot { background: var(--warn-bg); color: var(--warn-text); }
+.badge.cc { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+.badge.exp { background: var(--err-bg); color: var(--err-text); }
+.card-title { font-size: 1.08rem; font-weight: 800; margin-bottom: 4px; }
+.prices { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 8px; }
+.price { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 4px 10px; font-size: .85rem; }
+.price b { font-size: 1rem; }
+.price.split { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
+.card-desc { color: var(--muted); font-size: .9rem; margin-bottom: 10px; flex: 1; white-space: pre-wrap; word-break: break-word; }
+.card-meta { font-size: .8rem; color: var(--muted); margin-bottom: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+.contact-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin-bottom: 6px; }
+.tools-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.mine-note { background: var(--surface2); border: 1px dashed var(--border); border-radius: 10px; padding: 6px 10px; font-size: .85rem; margin-bottom: 6px; }
+
+.about { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; margin-top: 34px; }
+.about h2 { color: var(--primary); margin-bottom: 12px; font-size: 1.4rem; }
+.about p { margin-bottom: 10px; }
+.tips li { margin: 4px 22px 4px 0; }
+
+.modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,.7); display: none; align-items: center; justify-content: center; z-index: 300; padding: 12px; }
+.modal-backdrop.open { display: flex; }
+.modal { background: var(--surface); color: var(--text); border-radius: 18px; width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto; padding: 20px; box-shadow: 0 20px 45px rgba(0,0,0,.3); }
+.modal.wide { max-width: 640px; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); gap: 8px; }
+.close-btn { background: var(--surface2); color: var(--text); border: 1px solid var(--border); width: 34px; height: 34px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; font-weight: 800; flex: none; }
+.form-group { margin-bottom: 12px; }
+.form-group > label, .lbl { display: block; font-weight: 700; margin-bottom: 4px; font-size: .88rem; }
+input[type=text], input[type=email], input[type=tel], input[type=password], input[type=number], select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: .93rem; background: var(--surface); color: var(--text); }
+textarea { resize: vertical; }
+.check { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9rem; margin: 6px 0; cursor: pointer; }
+.check input { width: 18px; height: 18px; flex: none; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.row-phone { display: grid; grid-template-columns: 150px 1fr; gap: 8px; }
+.hint { color: var(--muted); font-size: .8rem; margin-top: 3px; }
+.otp-input { text-align: center; font-size: 1.7rem !important; letter-spacing: 10px; direction: ltr; }
+.switch { text-align: center; margin-top: 12px; font-size: .9rem; color: var(--muted); }
+.timers { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; margin: 6px 0 12px; color: var(--muted); }
+fieldset { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+legend { font-weight: 800; padding: 0 6px; font-size: .9rem; color: var(--primary); }
+
+.thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.thumb { position: relative; width: 72px; height: 72px; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+.thumb button { position: absolute; top: -6px; left: -6px; width: 22px; height: 22px; border-radius: 50%; border: none; background: var(--danger); color: #fff; font-weight: 800; cursor: pointer; line-height: 1; }
+.thumb.first::after { content: "رئيسية"; position: absolute; bottom: 2px; right: 2px; background: rgba(15,23,42,.8); color: #fff; font-size: .6rem; padding: 0 5px; border-radius: 6px; }
+
+.map-box { height: 280px; border-radius: 12px; border: 1px solid var(--border); overflow: hidden; background: var(--surface2); position: relative; z-index: 0; }
+.map-box.view { height: 320px; }
+.map-fallback { padding: 18px; color: var(--muted); font-size: .9rem; }
+.map-tools { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.map-tools input { flex: 1 1 160px; }
+.map-results { display: grid; gap: 4px; margin-bottom: 6px; }
+.map-results button { text-align: right; background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: .85rem; }
+.place-status { font-weight: 700; font-size: .88rem; margin: 6px 0; }
+.place-status.ok { color: var(--ok); }
+.place-status.bad { color: var(--danger); }
+.pin { font-size: 30px; line-height: 30px; text-align: center; filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+.leaflet-container { font-family: inherit; }
+
+.chat-list { display: grid; gap: 6px; }
+.chat-item { display: flex; justify-content: space-between; gap: 8px; align-items: center; text-align: right; background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; cursor: pointer; width: 100%; color: var(--text); }
+.chat-item b { display: block; }
+.chat-item small { color: var(--muted); display: block; max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-msgs { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; height: 300px; overflow-y: auto; padding: 10px; margin: 8px 0; display: flex; flex-direction: column; gap: 6px; }
+.msg { padding: 7px 12px; border-radius: 14px; max-width: 82%; font-size: .9rem; white-space: pre-wrap; word-break: break-word; }
+.msg small { display: block; font-size: .68rem; opacity: .7; margin-top: 2px; }
+.msg.them { background: var(--border); align-self: flex-end; }
+.msg.me { background: var(--btn); color: #fff; align-self: flex-start; }
+.chat-send { display: flex; gap: 8px; }
+.chat-send input { flex: 1; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.seg label { border: 2px solid var(--border); border-radius: 10px; padding: 8px; text-align: center; cursor: pointer; font-weight: 700; font-size: .88rem; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+.seg label:has(input:focus-visible) { outline: 3px solid var(--accent); }
+.switch-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.switch-row small { display: block; color: var(--muted); font-size: .78rem; }
+
+#toasts { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 500; display: grid; gap: 8px; width: min(92vw, 420px); }
+.toast { background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: .9rem; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.toast.ok { background: #15803d; }
+.toast.bad { background: #b91c1c; }
+
+footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px 5%; margin-top: 34px; font-size: .9rem; }
+footer a { color: #cbd5e1; }
+
+@media (max-width: 560px) {
+  .hero h1 { font-size: 1.55rem; }
+  .row2, .row-phone { grid-template-columns: 1fr; }
+  .nav-links .btn { padding: 8px 10px; font-size: .82rem; }
+  .logo { font-size: 1.3rem; }
+  .modal { padding: 16px; border-radius: 16px; }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip" href="#platform">تخطي إلى العروض</a>
+
+  <header>
+    <div class="nav">
+      <div class="logo">زمل <span>Zamel</span></div>
+      <div class="nav-links">
+        <a class="navlink" href="#platform">العروض</a>
+        <a class="navlink" href="#about-zamel">عن زمل</a>
+        <button class="btn btn-light" id="chatBtn" hidden>💬 الرسائل <span class="badge-dot" id="chatBadge" hidden>0</span></button>
+        <button class="btn btn-light" id="settingsBtn" aria-label="الإعدادات">⚙️ الإعدادات</button>
+        <button class="btn btn-light" id="authBtn">تسجيل الدخول</button>
+        <button class="btn btn-accent" id="publishBtn">+ نشر عرض</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>منصة "زمل" للتشارك في السكن والرياضة والمشاريع</h1>
+    <p>انشر عرضك مع صور وموقع المكان، حدّد سعرك وسعر الفرد بعد التقاسم، وتواصل مباشرة بالاتصال أو الواتساب أو الدردشة داخل الموقع.</p>
+    <button class="btn btn-accent" id="heroPublish">ابدأ بنشر عرضك الآن</button>
+  </section>
+
+  <main class="container" id="platform">
+    <div class="status-strip">
+      <div id="userInfoBar">أهلاً بك في <strong>زمل</strong></div>
+      <div class="muted" id="locBadge"></div>
+    </div>
+
+    <details class="admin-panel" id="adminPanel" hidden>
+      <summary>🛡️ لوحة المشرف</summary>
+      <h4>البلاغات</h4>
+      <div class="table-wrap"><table>
+        <thead><tr><th>العرض</th><th>المُبلِّغ</th><th>السبب</th><th>إجراء</th></tr></thead>
+        <tbody id="adminReports"></tbody>
+      </table></div>
+      <h4>المستخدمون</h4>
+      <div class="table-wrap"><table>
+        <thead><tr><th>الاسم</th><th>الإيميل</th><th>الجوال</th><th>موثّق</th><th>التسجيل</th><th></th></tr></thead>
+        <tbody id="adminUsers"></tbody>
+      </table></div>
+    </details>
+
+    <div class="filters" id="catFilters">
+      <button class="chip active" data-cat="الكل">الكل</button>
+      <button class="chip" data-cat="تشارك سكن">🏠 تشارك سكن</button>
+      <button class="chip" data-cat="رياضة وتحديات">⚽ رياضة وتحديات</button>
+      <button class="chip" data-cat="شراكة مشروع">🚀 شراكة مشروع</button>
+    </div>
+    <div class="filters2">
+      <select id="countryFilter" aria-label="فرز حسب الدولة"></select>
+      <input type="search" id="searchBox" placeholder="ابحث في العروض (الاسم، الحي، الوصف)..." aria-label="بحث" />
+      <button class="chip" id="nearBtn">📍 الأقرب لي</button>
+      <button class="chip" id="mineBtn" hidden>📂 عروضي</button>
+    </div>
+    <div class="result-count" id="resultCount" aria-live="polite"></div>
+
+    <div class="listings-grid" id="listingsGrid"><div class="empty">جارٍ تحميل العروض...</div></div>
+
+    <section class="about" id="about-zamel">
+      <h2>كيف يعمل "زمل"؟</h2>
+      <p>يجمع "زمل" الباحثين عن شريك سكن، أو لاعبين وفرق رياضية، أو شركاء مشاريع في السعودية والإمارات والكويت وقطر والبحرين وعُمان والأردن والعراق.</p>
+      <p>صاحب العرض يحدد الدولة وموقع المكان على الخريطة، ويكتب السعر الأساسي وسعر الفرد بعد التقاسم، ويختار طرق التواصل (اتصال، واتساب، دردشة)، ويحدد مدة العرض. الدخول بحساب محمي بكلمة مرور ورمز تحقق يصل إلى إيميلك.</p>
+      <p><b>نصائح أمان:</b></p>
+      <ul class="tips">
+        <li>عاين المكان بنفسك قبل أي اتفاق، ولا تحوّل أي مبلغ مقدماً لشخص لم تقابله.</li>
+        <li>لا تشارك رمز التحقق أو كلمة المرور مع أحد.</li>
+        <li>إذا رأيت عرضاً مشبوهاً اضغط زر «إبلاغ» عليه.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>منصة زمل (Zamel) © 2026 — <a href="/legal.html">الخصوصية والشروط</a></p>
+  </footer>
+
+  <!-- الدخول والتسجيل -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal">
+      <div class="modal-header"><h3 id="authTitle">تسجيل الدخول</h3><button class="close-btn" data-close="authModal" aria-label="إغلاق">×</button></div>
+      <div class="error" id="authError" hidden></div>
+
+      <form id="loginForm" data-view="login" novalidate>
+        <div class="form-group">
+          <label for="loginId">رقم الجوال أو الإيميل</label>
+          <div class="row-phone">
+            <select id="loginCc" aria-label="دولة الرقم"></select>
+            <input type="text" id="loginId" inputmode="email" autocomplete="username" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">كلمة المرور</label>
+          <input type="password" id="loginPassword" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary full">متابعة</button>
+        <p class="switch"><button type="button" class="link-btn" data-switch="forgot">نسيت كلمة المرور؟</button></p>
+        <p class="switch">ما عندك حساب؟ <button type="button" class="link-btn" data-switch="register">أنشئ حساباً</button></p>
+      </form>
+
+      <form id="registerForm" data-view="register" hidden novalidate>
+        <div class="form-group"><label for="regName">الاسم</label><input type="text" id="regName" maxlength="50" autocomplete="name" required /></div>
+        <div class="form-group"><label for="regEmail">الإيميل (يصلك عليه رمز التحقق)</label><input type="email" id="regEmail" autocomplete="email" dir="ltr" required /></div>
+        <div class="form-group">
+          <label for="regPhone">رقم الجوال</label>
+          <div class="row-phone"><select id="regCc" aria-label="دولة الرقم"></select><input type="tel" id="regPhone" dir="ltr" autocomplete="tel-national" required /></div>
+        </div>
+        <div class="form-group"><label for="regPassword">كلمة المرور (8 أحرف على الأقل)</label><input type="password" id="regPassword" minlength="8" maxlength="72" autocomplete="new-password" required /></div>
+        <label class="check"><input type="checkbox" id="regConsent" /> أوافق على <a href="/legal.html" target="_blank" rel="noopener">الشروط وسياسة الخصوصية</a></label>
+        <button type="submit" class="btn btn-primary full">إنشاء حساب وإرسال الرمز</button>
+        <p class="switch">عندك حساب؟ <button type="button" class="link-btn" data-switch="login">سجّل دخولك</button></p>
+      </form>
+
+      <form id="otpForm" data-view="otp" hidden novalidate>
+        <p class="muted">أرسلنا رمز تحقق إلى <strong dir="ltr" id="otpMask"></strong>. اكتبه هنا (تفقّد البريد المزعج أيضاً):</p>
+        <div class="form-group"><input type="text" id="otpCode" class="otp-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------" aria-label="رمز التحقق" /></div>
+        <div class="timers"><span class="t-exp"></span><button type="button" class="link-btn t-resend" disabled>إعادة إرسال الرمز</button></div>
+        <button type="submit" class="btn btn-primary full">تأكيد</button>
+      </form>
+
+      <form id="forgotForm" data-view="forgot" hidden novalidate>
+        <p class="muted" style="margin-bottom:10px">اكتب إيميل حسابك وسنرسل لك رمزاً لتعيين كلمة مرور جديدة.</p>
+        <div class="form-group"><label for="forgotEmail">الإيميل</label><input type="email" id="forgotEmail" dir="ltr" autocomplete="email" required /></div>
+        <button type="submit" class="btn btn-primary full">إرسال الرمز</button>
+        <p class="switch"><button type="button" class="link-btn" data-switch="login">رجوع لتسجيل الدخول</button></p>
+      </form>
+
+      <form id="resetForm" data-view="reset" hidden novalidate>
+        <p class="muted">أرسلنا رمزاً إلى <strong dir="ltr" id="resetMask"></strong>.</p>
+        <div class="form-group"><input type="text" id="resetCode" class="otp-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------" aria-label="رمز التحقق" /></div>
+        <div class="form-group"><label for="resetPassword">كلمة المرور الجديدة (8 أحرف على الأقل)</label><input type="password" id="resetPassword" minlength="8" maxlength="72" autocomplete="new-password" /></div>
+        <div class="timers"><span class="t-exp"></span><button type="button" class="link-btn t-resend" disabled>إعادة إرسال الرمز</button></div>
+        <button type="submit" class="btn btn-primary full">تغيير كلمة المرور ودخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- نشر عرض -->
+  <div class="modal-backdrop" id="offerModal" role="dialog" aria-modal="true" aria-labelledby="offerTitleH">
+    <div class="modal wide">
+      <div class="modal-header"><h3 id="offerTitleH">نشر عرض جديد</h3><button class="close-btn" data-close="offerModal" aria-label="إغلاق">×</button></div>
+      <form id="offerForm" novalidate>
+        <div class="row2">
+          <div class="form-group"><label for="offCat">القسم *</label>
+            <select id="offCat"><option>تشارك سكن</option><option>رياضة وتحديات</option><option>شراكة مشروع</option></select></div>
+          <div class="form-group"><label for="offCountry">الدولة التي فيها العرض *</label><select id="offCountry"></select></div>
+        </div>
+        <div class="form-group"><label for="offTitle">عنوان العرض *</label><input type="text" id="offTitle" maxlength="100" /></div>
+        <div class="form-group"><label for="offDesc">التفاصيل *</label><textarea id="offDesc" rows="3" maxlength="600"></textarea></div>
+
+        <fieldset>
+          <legend>الأسعار (اختياري)</legend>
+          <div class="row2">
+            <div class="form-group"><label for="offPriceBase">السعر الأساسي (<span class="cur-label">ر.س</span>)</label><input type="text" id="offPriceBase" inputmode="decimal" placeholder="مثال: 3000" /></div>
+            <div class="form-group"><label for="offPriceSplit">السعر بعد التقاسم (<span class="cur-label">ر.س</span>)</label><input type="text" id="offPriceSplit" inputmode="decimal" placeholder="مثال: 1000" /></div>
+          </div>
+          <p class="hint">مثال للسكن: الإيجار الكامل 3000، وبعد التقاسم يدفع كل شخص 1000.</p>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="offSlots">عدد الأشخاص المطلوبين *</label>
+          <input type="number" id="offSlots" min="1" max="50" value="1" />
+          <label class="check"><input type="checkbox" id="offUnlimited" /> عدد غير محدد (مفتوح للجميع)</label>
+        </div>
+
+        <div class="form-group">
+          <label for="offFiles">الصور (من 1 إلى 5) *</label>
+          <input type="file" id="offFiles" accept="image/*" multiple />
+          <p class="hint">يتم تصغير الصور تلقائياً قبل الرفع. أول صورة هي الرئيسية.</p>
+          <div class="thumbs" id="offThumbs"></div>
+        </div>
+
+        <fieldset>
+          <legend>موقع المكان *</legend>
+          <p class="hint" style="margin-bottom:6px">اضغط على الخريطة لتحديد مكان الشقة أو الملعب أو المشروع، أو اسحب الدبوس.</p>
+          <div class="map-box" id="mapBox"></div>
+          <div class="map-tools">
+            <button type="button" class="btn sm" id="mapMyLoc">📍 موقعي الحالي</button>
+            <input type="text" id="mapSearch" placeholder="ابحث عن حي أو مكان..." />
+            <button type="button" class="btn sm" id="mapSearchBtn">بحث</button>
+          </div>
+          <div class="map-results" id="mapResults"></div>
+          <details>
+            <summary class="muted" style="cursor:pointer">لصق رابط من خرائط قوقل</summary>
+            <div class="map-tools"><input type="text" id="mapLink" dir="ltr" placeholder="https://www.google.com/maps/@24.71,46.67,17z" /><button type="button" class="btn sm" id="mapLinkBtn">استخدم الرابط</button></div>
+          </details>
+          <div class="place-status" id="placeStatus">لم يتم تحديد الموقع بعد</div>
+          <div class="form-group"><label for="offPlaceLabel">اسم الحي أو المدينة *</label><input type="text" id="offPlaceLabel" maxlength="80" placeholder="مثال: حي الياسمين، الرياض" /></div>
+          <label class="check"><input type="checkbox" id="offHide" /> إخفاء الموقع الدقيق (يظهر للزوار موقع تقريبي)</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>طرق التواصل</legend>
+          <label class="check"><input type="checkbox" id="offCall" checked /> 📞 اتصال</label>
+          <label class="check"><input type="checkbox" id="offWa" checked /> 💬 واتساب</label>
+          <label class="check"><input type="checkbox" id="offChat" checked /> ✉️ دردشة داخل الموقع</label>
+          <p class="hint">رقم جوالك لا يظهر لأحد إذا عطّلت الاتصال والواتساب. تقدر تقفل الاتصال لكل عروضك من الإعدادات.</p>
+        </fieldset>
+
+        <div class="form-group"><label for="offDays">مدة العرض *</label><select id="offDays"></select></div>
+        <div class="notice warn" id="offFee"></div>
+        <div class="error" id="offError" hidden></div>
+        <button type="submit" class="btn btn-accent full" id="offSubmit">نشر العرض</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- تعديل عرض -->
+  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-label="تعديل العرض">
+    <div class="modal">
+      <div class="modal-header"><h3>تعديل العرض</h3><button class="close-btn" data-close="editModal" aria-label="إغلاق">×</button></div>
+      <form id="editForm" novalidate>
+        <div class="form-group"><label for="edTitle">العنوان</label><input type="text" id="edTitle" maxlength="100" /></div>
+        <div class="form-group"><label for="edDesc">التفاصيل</label><textarea id="edDesc" rows="3" maxlength="600"></textarea></div>
+        <div class="row2">
+          <div class="form-group"><label for="edPriceBase">السعر الأساسي (<span class="cur-label"></span>)</label><input type="text" id="edPriceBase" inputmode="decimal" /></div>
+          <div class="form-group"><label for="edPriceSplit">السعر بعد التقاسم (<span class="cur-label"></span>)</label><input type="text" id="edPriceSplit" inputmode="decimal" /></div>
+        </div>
+        <div class="form-group"><label for="edSlots">عدد الأشخاص المطلوبين</label><input type="number" id="edSlots" min="1" max="50" />
+          <label class="check"><input type="checkbox" id="edUnlimited" /> عدد غير محدد</label></div>
+        <label class="check"><input type="checkbox" id="edCall" /> 📞 اتصال</label>
+        <label class="check"><input type="checkbox" id="edWa" /> 💬 واتساب</label>
+        <label class="check"><input type="checkbox" id="edChat" /> ✉️ دردشة</label>
+        <div class="error" id="editError" hidden></div>
+        <button type="submit" class="btn btn-primary full" style="margin-top:10px">حفظ التعديلات</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- تجديد -->
+  <div class="modal-backdrop" id="renewModal" role="dialog" aria-modal="true" aria-label="تجديد العرض">
+    <div class="modal">
+      <div class="modal-header"><h3>تجديد العرض</h3><button class="close-btn" data-close="renewModal" aria-label="إغلاق">×</button></div>
+      <div class="form-group"><label for="renewDays">مدة التمديد</label><select id="renewDays"></select></div>
+      <div class="notice warn" id="renewFee"></div>
+      <div class="error" id="renewError" hidden></div>
+      <button class="btn btn-primary full" id="renewGo">تجديد</button>
+    </div>
+  </div>
+
+  <!-- إبلاغ -->
+  <div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-label="إبلاغ عن عرض">
+    <div class="modal">
+      <div class="modal-header"><h3>إبلاغ عن عرض</h3><button class="close-btn" data-close="reportModal" aria-label="إغلاق">×</button></div>
+      <div class="form-group"><label for="repReason">السبب</label>
+        <select id="repReason"><option>احتيال أو نصب</option><option>محتوى مخالف أو غير لائق</option><option>معلومات غير صحيحة</option><option>عرض مكرر</option><option>سبب آخر</option></select></div>
+      <div class="form-group"><label for="repText">تفاصيل إضافية (اختياري)</label><textarea id="repText" rows="3" maxlength="200"></textarea></div>
+      <div class="error" id="repError" hidden></div>
+      <button class="btn btn-danger full" id="repGo">إرسال البلاغ</button>
+    </div>
+  </div>
+
+  <!-- عرض الموقع -->
+  <div class="modal-backdrop" id="mapModal" role="dialog" aria-modal="true" aria-labelledby="viewMapTitle">
+    <div class="modal wide">
+      <div class="modal-header"><h3 id="viewMapTitle">موقع المكان</h3><button class="close-btn" data-close="mapModal" aria-label="إغلاق">×</button></div>
+      <div class="map-box view" id="viewMap"></div>
+      <p class="muted" id="viewMapNote" style="margin:8px 0"></p>
+      <a class="btn btn-primary full" id="viewMapLink" target="_blank" rel="noopener noreferrer">فتح في خرائط قوقل</a>
+    </div>
+  </div>
+
+  <!-- الرسائل -->
+  <div class="modal-backdrop" id="chatModal" role="dialog" aria-modal="true" aria-labelledby="chatHead">
+    <div class="modal">
+      <div class="modal-header"><h3 id="chatHead">💬 الرسائل</h3><button class="close-btn" data-close="chatModal" aria-label="إغلاق">×</button></div>
+      <div id="chatListWrap"><div class="chat-list" id="chatList"></div></div>
+      <div id="chatConv" hidden>
+        <button class="link-btn" id="chatBack">← كل المحادثات</button>
+        <strong id="chatTitle" style="display:block;margin-top:4px"></strong>
+        <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+        <form class="chat-send" id="chatForm"><input type="text" id="chatInput" maxlength="500" placeholder="اكتب رسالتك..." autocomplete="off" /><button class="btn btn-primary" type="submit">إرسال</button></form>
+        <p class="hint" style="margin-top:8px">لا تحوّل أي مبلغ قبل معاينة المكان ومقابلة الشخص.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- الإعدادات -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="setHead">
+    <div class="modal">
+      <div class="modal-header"><h3 id="setHead">⚙️ الإعدادات</h3><button class="close-btn" data-close="settingsModal" aria-label="إغلاق">×</button></div>
+      <div class="form-group">
+        <span class="lbl">مظهر التطبيق</span>
+        <div class="seg">
+          <label><input type="radio" name="theme" value="auto" /> تلقائي</label>
+          <label><input type="radio" name="theme" value="light" /> ☀️ أبيض</label>
+          <label><input type="radio" name="theme" value="dark" /> 🌙 أسود</label>
+        </div>
+      </div>
+      <div id="acctBox" hidden>
+        <div class="switch-row"><div>السماح بالاتصال بي<small>إذا أغلقتها يختفي زر الاتصال ولا يستطيع أحد الضغط على رقمك من الموقع.</small></div><input type="checkbox" id="setCalls" style="width:22px;height:22px" /></div>
+        <div class="switch-row"><div>السماح بالتواصل عبر واتساب<small>إذا أغلقت الاتصال والواتساب معاً لن يظهر رقمك لأحد، وتبقى الدردشة داخل الموقع.</small></div><input type="checkbox" id="setWa" style="width:22px;height:22px" /></div>
+        <div class="form-group" style="margin-top:12px"><label for="setName">الاسم الظاهر</label>
+          <div class="chat-send"><input type="text" id="setName" maxlength="50" /><button class="btn" id="saveName" type="button">حفظ</button></div></div>
+        <p class="muted" dir="ltr" id="acctInfo" style="text-align:right"></p>
+        <div class="error" id="setError" hidden></div>
+        <div style="display:grid;gap:8px;margin-top:12px">
+          <button class="btn" id="logoutBtn">تسجيل الخروج</button>
+          <button class="link-btn" id="delToggle" style="color:var(--danger)">حذف حسابي نهائياً</button>
+          <div id="delBox" hidden>
+            <p class="muted" style="margin-bottom:6px">سيتم حذف حسابك وكل عروضك ورسائلك ولا يمكن التراجع. اكتب كلمة المرور للتأكيد:</p>
+            <input type="password" id="delPassword" autocomplete="current-password" />
+            <button class="btn btn-danger full" id="delGo" style="margin-top:8px">حذف حسابي</button>
+          </div>
+        </div>
+      </div>
+      <p class="muted" id="setLoggedOut">سجّل دخولك لإدارة حسابك وخيارات الاتصال.</p>
+    </div>
+  </div>
+
+  <div id="toasts" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
